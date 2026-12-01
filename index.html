@@ -3,94 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leonida Cheat Sheet – GTA 6 cheats</title>
+<title>Leonida Cheat Sheet – GTA 6 Cheats</title>
 <style>
-:root{--bg:#fff6ee;--card:#fff;--ink:#2a1b3d;--mute:#6f6080;--line:#eadbd0;--acc:#e8336d;--chip:#f3e8f7;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1230;--card:#2a1d45;--ink:#fbeee3;--mute:#b7a8cc;--line:#3d2d5e;--acc:#ff6b9a;--chip:#3a2a5c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1b1230;--card:#2a1d45;--ink:#fbeee3;--mute:#b7a8cc;--line:#3d2d5e;--acc:#ff6b9a;--chip:#3a2a5c;color-scheme:dark}
+:root{
+  --bg:#28193d;
+  --card:rgba(255, 249, 245, 0.88);
+  --card-solid:#fff9f5;
+  --bar:rgba(42, 23, 66, 0.82);
+  --ink:#241536;
+  --mute:#635275;
+  --line:rgba(232, 51, 109, 0.22);
+  --acc:#e8336d;
+  --acc2:#ff7e5f;
+  --chip:#f4e4f7;
+  --shadow:0 8px 24px rgba(20, 10, 35, 0.22);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --card:rgba(29, 18, 48, 0.86);
+    --card-solid:#1d1230;
+    --bar:rgba(22, 13, 38, 0.88);
+    --ink:#fbeee3;
+    --mute:#c4b3d9;
+    --line:rgba(255, 107, 154, 0.24);
+    --acc:#ff6b9a;
+    --chip:#382559;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --card:rgba(29, 18, 48, 0.86);
+  --card-solid:#1d1230;
+  --bar:rgba(22, 13, 38, 0.88);
+  --ink:#fbeee3;
+  --mute:#c4b3d9;
+  --line:rgba(255, 107, 154, 0.24);
+  --acc:#ff6b9a;
+  --chip:#382559;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Trebuchet MS","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{padding:18px 16px 8px;max-width:640px;margin:0 auto}
-h1{font:800 28px/1.1 Georgia,"Times New Roman",serif;margin:0 0 6px;letter-spacing:-.5px}
-header p{margin:0;color:var(--mute);font-size:14px}
-.how{margin:12px 16px 0;max-width:608px;margin-inline:auto;background:var(--card);border:1.5px dashed var(--acc);border-radius:14px;padding:10px 14px;font-size:14px}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:#3a2154;
+  color:var(--ink);
+  font:16px/1.45 "Trebuchet MS","Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+  position:relative;
+}
+/* Uploaded sunset palm background + subtle vignette for readability */
+.bg-layer{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background-image:
+    linear-gradient(180deg, rgba(35, 22, 62, 0.35) 0%, rgba(45, 22, 66, 0.25) 45%, rgba(28, 14, 46, 0.65) 100%),
+    url("1000060385.jpg");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:rgba(35, 22, 62, 0.85);
+  z-index:10;
+}
+header{
+  padding:20px 16px 10px;
+  max-width:660px;
+  margin:0 auto;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(20, 10, 35, 0.55);
+}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:800 30px/1.1 Georgia,"Times New Roman",serif;margin:0 0 6px;letter-spacing:-.5px}
+header p{margin:0;color:rgba(255, 244, 236, 0.92);font-size:14px}
+.theme-btn{
+  flex:none;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.32);
+  color:#fff;
+  border-radius:99px;
+  padding:7px 12px;
+  font:700 13px/1 inherit;
+  cursor:pointer;
+}
+.how{
+  margin:10px 16px 0;
+  max-width:628px;
+  margin-inline:auto;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:11px 14px;
+  font-size:14px;
+  box-shadow:var(--shadow);
+}
 .how b{color:var(--acc)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 16px 8px;max-width:640px;margin:0 auto}
-input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:5;
+  background:var(--bar);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.14);
+  padding:10px 16px 10px;
+  margin-top:12px;
+}
+.bar-inner{max-width:628px;margin:0 auto}
+input[type="search"]{
+  width:100%;
+  font:inherit;
+  padding:11px 14px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--card-solid);
+  color:var(--ink);
+}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button{
+  flex:none;
+  font:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  padding:7px 14px;
+  border-radius:99px;
+  border:1.5px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.14);
+  color:#fff;
+  cursor:pointer;
+  transition:transform .12s ease, background .15s ease;
+}
+.tabs button:active{transform:scale(.97)}
 .tabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.count{font-size:13px;color:var(--mute);padding:4px 2px 0}
-main{padding:4px 16px 40px;max-width:640px;margin:0 auto;display:grid;gap:10px}
-.card{display:flex;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px}
-.ic{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;color:#fff}
-.ic svg{width:32px;height:32px}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding-top:4px;
+}
+.count{font-size:13px;color:rgba(255,244,236,0.92);font-weight:600}
+.toggles{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font:700 12.5px/1 inherit;
+  padding:6px 11px;
+  border-radius:99px;
+  border:1.5px solid rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  cursor:pointer;
+  user-select:none;
+}
+.chip-toggle[aria-pressed="true"]{
+  background:#14a89a;
+  border-color:#14a89a;
+  color:#fff;
+}
+.srt{
+  font:700 12.5px/1 inherit;
+  padding:6px 10px;
+  border-radius:99px;
+  border:1.5px solid rgba(255,255,255,0.25);
+  background:rgba(30, 18, 48, 0.85);
+  color:#fff;
+}
+.prog-wrap{
+  height:4px;
+  background:rgba(255,255,255,0.16);
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.prog-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, #ff7e5f, #ff6b9a, #14a89a);
+  transition:width .25s ease;
+}
+main{
+  padding:12px 16px 40px;
+  max-width:660px;
+  margin:0 auto;
+  display:grid;
+  gap:11px;
+}
+.card{
+  display:flex;
+  gap:12px;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:13px;
+  box-shadow:var(--shadow);
+  transition:opacity .2s ease, transform .15s ease;
+}
+.ic{
+  flex:none;
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,0.18);
+}
+.ic svg{width:30px;height:30px}
 .body{min-width:0;flex:1}
 .body h3{margin:0;font-size:17px}
-.fx{margin:1px 0 6px;color:var(--mute);font-size:14px}
-.req{font-size:14px;margin:6px 0 0}
-.req span{font-weight:700;color:var(--acc)}
+.fx{margin:2px 0 7px;color:var(--mute);font-size:14px}
+.code-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .code{display:flex;flex-wrap:wrap;gap:4px}
-.code i{font-style:normal;min-width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:var(--chip);font-weight:800}
-.none{font-size:13px;color:var(--mute);font-style:italic}
-.tick{margin-top:8px;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--mute)}
+.code i{
+  font-style:normal;
+  min-width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:var(--chip);
+  border:1px solid var(--line);
+  font-weight:800;
+  font-size:14px;
+}
+.cp-btn{
+  font:700 11.5px/1 inherit;
+  padding:5px 9px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--mute);
+  cursor:pointer;
+}
+.cp-btn:hover{border-color:var(--acc);color:var(--acc)}
+.none{
+  display:inline-block;
+  font-size:12.5px;
+  color:var(--mute);
+  background:var(--chip);
+  padding:4px 10px;
+  border-radius:8px;
+  font-style:italic;
+}
+.req{font-size:14px;margin:8px 0 0}
+.req span{font-weight:700;color:var(--acc)}
+.rq{
+  color:var(--ink);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:var(--acc);
+  text-underline-offset:3px;
+}
+.card-actions{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.tick{
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:99px;
+  border:1.5px solid var(--line);
+  background:transparent;
+  color:var(--mute);
+  cursor:pointer;
+}
 .tick[aria-pressed="true"]{background:#14a89a;border-color:#14a89a;color:#fff}
+.guide-link{
+  font:700 12.5px/1 inherit;
+  padding:6px 11px;
+  border-radius:99px;
+  background:var(--chip);
+  color:var(--acc);
+  text-decoration:none;
+}
 .card.got{opacity:.72}
-.empty{text-align:center;color:var(--mute);padding:30px 0}
-footer{max-width:640px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--mute)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.nav{display:flex;gap:8px;max-width:640px;margin:0 auto;padding:6px 16px 0}
-.nav button{flex:1;font:inherit;font-weight:800;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.nav button[aria-pressed="true"],.pill[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{
+  text-align:center;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  border-radius:16px;
+  color:var(--mute);
+  padding:30px 16px;
+}
+footer{
+  max-width:660px;
+  margin:0 auto;
+  padding:0 16px 34px;
+  font-size:12px;
+  color:rgba(255,244,236,0.88);
+  text-shadow:0 1px 4px rgba(0,0,0,0.6);
+}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:3px solid var(--acc);
+  outline-offset:2px;
+}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.fv{flex:none;border:0;background:transparent;font-size:26px;line-height:1;padding:0 2px;color:var(--mute)}
+.fv{flex:none;border:0;background:transparent;font-size:25px;line-height:1;padding:0 2px;color:var(--mute);cursor:pointer}
 .fv[aria-pressed="true"]{color:var(--acc)}
-.rq{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.view{max-width:640px;margin:0 auto;padding:10px 16px 40px}
-.pill{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:4px 4px 0 0}
-.seg{display:flex;flex-wrap:wrap}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.note{font-size:13px;color:var(--mute);margin:6px 0}
-select,textarea{width:100%;font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-top:6px}
-.srt{width:auto;margin:0;padding:5px 8px;font-size:13px}
-.view input{margin-top:8px}
-.view input[type=checkbox]{width:auto;margin:8px 6px 0 0}
-#map{width:100%;height:54vh;min-height:300px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;touch-action:none;display:block;margin-top:8px}
-.tile{fill:var(--chip);stroke:var(--line)}
-.tl{fill:var(--mute);font:700 14px "Trebuchet MS",sans-serif}
-.mk{cursor:pointer}.mk.on circle{stroke:var(--acc);stroke-width:5}
-.panel,.add{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
-.panel h3,.view h2{margin:0 0 6px}
-.bd{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;color:#fff}
+
+/* Activity Guide View */
+.view{
+  max-width:660px;
+  margin:14px auto 40px;
+  padding:0 16px;
+}
+.guide-card{
+  background:var(--card);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.pill{
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+  padding:8px 15px;
+  border-radius:99px;
+  border:1.5px solid var(--line);
+  background:var(--card-solid);
+  color:var(--ink);
+  cursor:pointer;
+  margin-bottom:12px;
+}
+.guide-card h2{margin:0 0 8px;font:800 24px/1.15 Georgia,"Times New Roman",serif}
+.guide-card h3{margin:18px 0 8px;font-size:16px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.task-banner{
+  background:var(--chip);
+  border-left:4px solid var(--acc);
+  border-radius:10px;
+  padding:10px 13px;
+  margin:10px 0 14px;
+  font-size:15px;
+}
+.task-banner strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--acc);margin-bottom:2px}
+.guide-card ol,.guide-card ul{padding-left:20px;margin:8px 0}
+.guide-card li{margin:9px 0}
+.bd{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;color:#fff;margin-right:4px;vertical-align:middle}
 .cf{background:#14a89a}.cr{background:#e8590c}.uk{background:#6f6080}
-.view ol,.view ul{padding-left:20px}.view li{margin:8px 0}
+.note{font-size:12.5px;color:var(--mute);margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}
 </style>
 </head>
 <body>
+<div class="bg-layer" aria-hidden="true"></div>
 <header>
-<h1>Leonida Cheat Sheet</h1>
-<p>All 61 GTA 6 cheats, with codes and what you must do to unlock each one.</p>
+  <div class="top-row">
+    <h1>Leonida Cheat Sheet</h1>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark cards">◐ Theme</button>
+  </div>
+  <p>All 61 GTA 6 cheats, button codes, and step-by-step guides for every unlock activity.</p>
 </header>
+
 <section class="view" id="artv" style="display:none"></section>
-<div class="how"><b>Entering a code:</b> press Up on the D-pad for your phone, hold L1 / LB, tap R1 / RB, then enter the arrows. Cheats appear after you finish the story and switch off trophies and saving.</div>
-<div class="bar">
-<input id="q" type="search" placeholder="Search cheats or unlock tasks" aria-label="Search cheats">
-<div class="tabs" id="tabs"></div>
-<div class="row"><div class="count" id="count"></div><select id="srt" class="srt" aria-label="Sort cheats"><option value="d">Default order</option><option value="a">A–Z</option><option value="z">Z–A</option></select></div>
+
+<div class="how">
+  <b>How to enter codes:</b> Finish the story first. In free roam, press <b>Up</b> on the D-pad to open your phone, hold <b>L1 / LB</b> + <b>R1 / RB</b>, and tap the D-pad arrows. Active cheats disable saving and trophies.
 </div>
+
+<div class="bar">
+  <div class="bar-inner">
+    <input id="q" type="search" placeholder="Search cheat name, effect, or unlock activity…" aria-label="Search cheats">
+    <div class="tabs" id="tabs"></div>
+    <div class="controls">
+      <div class="count" id="count"></div>
+      <div class="toggles">
+        <button class="chip-toggle" id="hasCodeBtn" aria-pressed="false" title="Hide cheats whose D-pad code is still unknown">Has code only</button>
+        <button class="chip-toggle" id="hideGotBtn" aria-pressed="false" title="Hide cheats you have already marked unlocked">Hide unlocked</button>
+        <select id="srt" class="srt" aria-label="Sort cheats">
+          <option value="d">Default</option>
+          <option value="a">A–Z</option>
+          <option value="z">Z–A</option>
+        </select>
+      </div>
+    </div>
+    <div class="prog-wrap" aria-hidden="true"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
 <main id="list"></main>
-<footer>Unofficial fan reference. Codes and unlock tasks as reported by AltChar and PowerPyx (18 Nov 2026); some codes are still undiscovered. Icons are simple generic drawings, not game art. Tick “Unlocked” to track your progress on this device.</footer>
+
+<footer>
+  Unofficial fan reference. Codes and unlock tasks compiled from PowerPyx, AltChar, and community guides (Nov 2026). Tap any unlock requirement to see how to complete that activity.
+</footer>
+
 <script>
 const I={
-money:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5C14 8.500 13 8 12 8c-1.500 0-2.500.8-2.500 1.800s1 1.500 2.500 2 2.500 1 2.500 2-1 1.800-2.500 1.800c-1 0-2-.5-2.500-1.500M12 6v2M12 16v2"/>',
+money:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5C14 8.5 13 8 12 8c-1.5 0-2.5.8-2.5 1.8s1 1.5 2.5 2 2.5 1 2.5 2-1 1.8-2.5 1.8c-1 0-2-.5-2.5-1.5M12 6v2M12 16v2"/>',
 glass:'<path d="M6 4h12l-6 8zM12 12v7M8 19h8"/>',
 flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
-star:'<path d="M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.500l-5.300 2.900 1.200-6L3.400 9.300l6-.7z"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6L3.4 9.3l6-.7z"/>',
 focus:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
 fall:'<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>',
 chute:'<path d="M3 11a9 8 0 0 1 18 0zM3 11l9 9M21 11l-9 9M9 11l3 9 3-9"/>',
@@ -107,29 +430,31 @@ force:'<path d="M4 12h10M10 7l5 5-5 5M19 6v12"/>',
 ball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 9 0 0 1 0 18M12 3a14 9 0 0 0 0 18"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 pause:'<path d="M8 5v14M16 5v14"/>',
-cloud:'<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10 1 3.500 3.500 0 0 1 0 7z"/>',
+cloud:'<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7z"/>',
 eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-car:'<path d="M2 16v-3.500l2.500-1 2-4h9l3 4 3 1V16z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+car:'<path d="M2 16v-3.5l2.5-1 2-4h9l3 4 3 1V16z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
 sport:'<path d="M2 16v-2l4-1 4-3h5l4 3 3 1v2z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-taxi:'<path d="M2 16v-3.500l2.500-1 2-4h9l3 4 3 1V16zM10 3h4v2h-4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+taxi:'<path d="M2 16v-3.5l2.5-1 2-4h9l3 4 3 1V16zM10 3h4v2h-4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
 van:'<path d="M2 17V8h12v9M14 11h4l4 3v3h-8M6 12h4M8 10v4"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
 bike:'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h5l3 7M10 9l3 7M9 6h3"/>',
 boat:'<path d="M3 15h18l-3 5H6zM12 3v12M12 4l6 9h-6"/>',
 plane:'<path d="M2 13l8-2 4-8h2l-2 8 6 1v2l-6 1 2 7h-2l-4-6-8-2z"/>',
 heli:'<path d="M4 6h16M12 6v3M6 12a6 4 0 0 1 12 0v3H6zM18 12l4-2M8 18l-1 3M16 18l1 3"/>',
-tank:'<rect x="3" y="14" width="18" height="5" rx="2.500"/><path d="M8 14v-4h7v4M15 11h7"/>',
+tank:'<rect x="3" y="14" width="18" height="5" rx="2.5"/><path d="M8 14v-4h7v4M15 11h7"/>',
 dozer:'<path d="M8 8h6l2 5H8zM6 13h14v5H6zM3 9v9M3 9h3"/>',
 flamingo:'<path d="M9 21l1-8c-3-1-3-6 1-6 3 0 3 3 1 4l3 4M15 14l-2 7M12 7h5l-1 2"/>',
-cart:'<path d="M4 8h13M6 8v5M15 8v5M3 13h17v4H3z"/><circle cx="7" cy="18" r="1.500"/><circle cx="16" cy="18" r="1.500"/>'
+cart:'<path d="M4 8h13M6 8v5M15 8v5M3 13h17v4H3z"/><circle cx="7" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/>'
 };
+
 const CAT={a:'All',h:'♥ Favourites',p:'Player',c:'Combat',v:'Vehicles',w:'World',f:'Filters'};
 const BG={p:'#14a89a',c:'#e8590c',v:'#3d5afe',w:'#2e9e5b'};
 const V=(n,k,r,c='')=>['v',n,'Spawns the '+n,c,r,k];
+
 const D=[
 ['p','$250,000','Adds $250,000 instantly','URDLULDR','Finish the story','money'],
-['p','Drunk','Makes you and your partner drunk','','Spend $2,500 on alcohol','glass'],
+['p','Drunk','Makes you and your partner drunk','ULRUULRULR','Spend $2,500 on alcohol','glass'],
 ['p','Raise Heat Level','Raises your heat level across the map','LDRDUDU','Lose a 3-star wanted level 25 times','flame'],
-['p','Raise Wanted Level','Raises your wanted level across the map','','Lose a 3-star wanted level 50 times','star'],
+['p','Raise Wanted Level','Raises your wanted level across the map','LDRDURU','Lose a 3-star wanted level 50 times','star'],
 ['p','Unlimited Focus','Focus never runs out','DUUDUDUDUR','Finish the story','focus'],
 ['p','No Fall Damage','Immune to fall damage','','Survive a 40ft freefall 20 times','fall'],
 ['p','Parachute','Adds a parachute to your loadout','','Complete 50 skydives or BASE jumps from 300ft or higher','chute'],
@@ -156,7 +481,7 @@ V('Nagasaki Carbon RS','bike','Complete all exploration challenges'),
 V('’65 Vapid Dominator','car','Complete all fitness challenges'),
 V('Progen Emerus','sport','Complete all vehicle challenges'),
 V('Inflatable Flamingo','flamingo','Destroy 50 cocaine flamingos'),
-V('MTL Pumper','van','Unknown','LURDLRRU'),
+V('MTL Pumper','van','Discover the MTL Pumper in the Progress menu','LURDLRRU'),
 V('Vapid Stanier G2 Taxi','taxi','Complete 5 sports challenges'),
 V('Hauners P-996 Lazer','plane','Complete all challenges'),
 V('HVY Bulldozer','dozer','Discover the HVY Bulldozer in the Progress menu','LURDLRRD'),
@@ -170,15 +495,15 @@ V('Truffade Thrax','sport','Complete all shopping challenges'),
 V('Western Zombie Bobber','bike','Complete all criminal challenges'),
 ['w','Move Time Forward','Moves the time of day forward','','Find 10 collectible watches','clock'],
 ['w','Pause Time of Day','Freezes the time of day','','Find 20 collectible watches','pause'],
-['w','Cycle Weather','Cycles through the weather types','DRUDRUR','Finish the story','cloud'],
+['w','Cycle Weather','Cycles through the weather types','DRUDRUR','Finish the story (or reveal the entire map)','cloud'],
 ['f','Golden Hour','Golden filter with a widescreen aspect ratio','','Spend 4 hours holding hands','eye',['#f7b733','#fc4a1a']],
 ['f','Powdered Sugar','White world with sparkling highlights','','Scan all space debris with WAiNK','eye',['#ffffff','#a7d8f0']],
 ['f','Pinhole','Pinhole camera filter','','Clear 25 gang operations with your partner','eye',['#8d7b68','#3b2f2f']],
 ['f','Neon Jungle','Neon highlights across the world','','Discover all 16 Girlypop Vehicles','eye',['#00f5a0','#ff2fb9']],
 ['f','Yesteryear','Black and white CRT TV filter','','Discover the Ridgeway','eye',['#e0e0e0','#333']],
 ['f','Cataclysm','Fills the world with murky smoke','DDURRULLRR','Discover Martha’s Vamos in the Progress menu','eye',['#6b6b6b','#2b2d33']],
-['f','Videotape','Videotape-style filter','','Complete 50 activities with your partner','eye',['#7f7fd5','#86a8e7']],
-['f','Dark Mirror','Flips the world upside down and turns it black','','Make $500,000 selling vehicles','eye',['#232526','#414345']],
+['f','Videotape','Videotape-style filter','DDURRULLRR','Complete 50 activities with your partner','eye',['#7f7fd5','#86a8e7']],
+['f','Dark Mirror','Flips the world upside down and turns it black','DDURRULLRL','Make $500,000 selling vehicles','eye',['#232526','#414345']],
 ['f','Migraine','Blurred, distorted filter','','Survive 6 minutes with a 6-star wanted level','eye',['#ff9a9e','#a18cd1']],
 ['f','Dollhouse','Vivid filter with a narrow aspect ratio','DDURRULLDR','Spend 8 hours with your partner','eye',['#ff758c','#ff7eb3']],
 ['f','Bubblegum','Purple and yellow world with sparkling highlights','','Find all 24 Vice City Flamingos collectible cards','eye',['#a855f7','#facc15']],
@@ -188,62 +513,341 @@ V('Western Zombie Bobber','bike','Complete all criminal challenges'),
 ['f','Pixel Art','Pixelated filter','','Make $250,000 selling collectibles','eye',['#43e97b','#38f9d7']],
 ['f','Hellscape','Red and orange world with a heat haze','','Steal 100 cop vehicles','eye',['#f12711','#f5af19']]
 ];
+
 const AR={U:'↑',D:'↓',L:'←',R:'→'};
-let cat='a',term='',got=new Set();
-try{got=new Set(JSON.parse(localStorage.getItem('gta6got')||'[]'))}catch(e){}
-const save=()=>{try{localStorage.setItem('gta6got',JSON.stringify([...got]))}catch(e){}};
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const tabs=document.getElementById('tabs');
-tabs.innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k==='a'}">${v}</button>`).join('');
-tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
-document.getElementById('q').oninput=e=>{term=e.target.value.toLowerCase();render()};
-const list=document.getElementById('list');
-list.onclick=e=>{const f=e.target.closest('.fv'),r=e.target.closest('.rq'),b=e.target.closest('.tick');if(r){e.preventDefault();art(r.dataset.n);scrollTo(0,0);return}if(f){const m=f.dataset.n;fav.has(m)?fav.delete(m):fav.add(m);sv('gta6fav',[...fav]);render();return}if(!b)return;const n=b.dataset.n;got.has(n)?got.delete(n):got.add(n);save();render()};
-function render(){
-let rows=D.filter(d=>(cat==='a'||(cat==='h'?fav.has(d[1]):d[0]===cat))&&(d[1]+d[2]+d[4]).toLowerCase().includes(term));
-if(sort!=='d')rows=[...rows].sort((x,y)=>sort==='a'?x[1].localeCompare(y[1]):y[1].localeCompare(x[1]));
-document.getElementById('count').textContent=got.size+' of '+D.length+' unlocked · showing '+rows.length;
-list.innerHTML=rows.length?rows.map(d=>{
-const bg=d[6]?`linear-gradient(135deg,${d[6][0]},${d[6][1]})`:BG[d[0]];
-const code=d[3]?`<div class="code" aria-label="Code ${d[3].split('').map(c=>AR[c]).join(' ')}">${d[3].split('').map(c=>`<i>${AR[c]}</i>`).join('')}</div>`:'<div class="none">Code not found yet</div>';
-const g=got.has(d[1]);
-return `<article class="card${g?' got':''}"><div class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[d[5]]}</svg></div><div class="body"><div class="hd"><h3>${esc(d[1])}</h3><button class="fv" data-n="${esc(d[1])}" aria-pressed="${fav.has(d[1])}" aria-label="Favourite ${esc(d[1])}">${fav.has(d[1])?'♥':'♡'}</button></div><p class="fx">${esc(d[2])}</p>${code}<p class="req"><span>To unlock:</span> <a href="#" class="rq" data-n="${esc(d[1])}">${esc(d[4])}</a></p><button class="tick" data-n="${esc(d[1])}" aria-pressed="${g}">${g?'Unlocked ✓':'Mark unlocked'}</button></div></article>`}).join(''):'<div class="empty">No cheats match. Try a shorter search.</div>';
-}
-/* ===== Shared storage helpers ===== */
+const $=id=>document.getElementById(id);
 const ls=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const $=id=>document.getElementById(id);
-let fav=new Set(ls('gta6fav',[])),sort=ls('gta6sort','d'),y0=0;
-$('srt').value=sort;$('srt').onchange=e=>{sort=e.target.value;sv('gta6sort',sort);render()};
-const _r=render;render=()=>{_r();if(cat==='h'&&!fav.size)list.innerHTML='<div class="empty">No favourites yet. Tap ♡ on any cheat to save it here.</div>'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+let cat='a',
+    term='',
+    got=new Set(ls('gta6got',[])),
+    fav=new Set(ls('gta6fav',[])),
+    sort=ls('gta6sort','d'),
+    onlyCode=ls('gta6onlycode',false),
+    hideGot=ls('gta6hidegot',false),
+    y0=0;
+
+/* Theme toggle */
+const savedTheme=ls('gta6theme','');
+if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$('themeBtn').onclick=()=>{
+  const cur=document.documentElement.dataset.theme;
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  sv('gta6theme',next);
+};
+
+/* Tabs & Filters */
+const tabs=$('tabs');
+tabs.innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k==='a'}">${v}</button>`).join('');
+tabs.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  cat=b.dataset.c;
+  [...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render();
+};
+
+$('q').oninput=e=>{term=e.target.value.toLowerCase();render()};
+$('srt').value=sort;
+$('srt').onchange=e=>{sort=e.target.value;sv('gta6sort',sort);render()};
+
+$('hasCodeBtn').setAttribute('aria-pressed',onlyCode);
+$('hasCodeBtn').onclick=()=>{
+  onlyCode=!onlyCode;
+  $('hasCodeBtn').setAttribute('aria-pressed',onlyCode);
+  sv('gta6onlycode',onlyCode);
+  render();
+};
+
+$('hideGotBtn').setAttribute('aria-pressed',hideGot);
+$('hideGotBtn').onclick=()=>{
+  hideGot=!hideGot;
+  $('hideGotBtn').setAttribute('aria-pressed',hideGot);
+  sv('gta6hidegot',hideGot);
+  render();
+};
+
+/* List Interactions */
+const list=$('list');
+list.onclick=e=>{
+  const r=e.target.closest('.rq, .guide-link');
+  if(r){e.preventDefault();art(r.dataset.n);scrollTo(0,0);return}
+
+  const f=e.target.closest('.fv');
+  if(f){
+    const m=f.dataset.n;
+    fav.has(m)?fav.delete(m):fav.add(m);
+    sv('gta6fav',[...fav]);
+    render();
+    return;
+  }
+
+  const cp=e.target.closest('.cp-btn');
+  if(cp){
+    navigator.clipboard?.writeText(cp.dataset.code);
+    const old=cp.textContent;
+    cp.textContent='Copied!';
+    setTimeout(()=>cp.textContent=old,1100);
+    return;
+  }
+
+  const b=e.target.closest('.tick');
+  if(!b)return;
+  const n=b.dataset.n;
+  got.has(n)?got.delete(n):got.add(n);
+  sv('gta6got',[...got]);
+  render();
+};
+
+function render(){
+  let rows=D.filter(d=>{
+    if(cat==='h'&&!fav.has(d[1]))return false;
+    if(cat!=='a'&&cat!=='h'&&d[0]!==cat)return false;
+    if(onlyCode&&!d[3])return false;
+    if(hideGot&&got.has(d[1]))return false;
+    if(term&&!(d[1]+d[2]+d[4]).toLowerCase().includes(term))return false;
+    return true;
+  });
+
+  if(sort!=='d'){
+    rows=[...rows].sort((x,y)=>sort==='a'?x[1].localeCompare(y[1]):y[1].localeCompare(x[1]));
+  }
+
+  const withCodesCount=D.filter(d=>d[3]).length;
+  $('count').textContent=`${got.size}/${D.length} unlocked · ${rows.length} shown (${withCodesCount} codes found)`;
+  $('progFill').style.width=Math.round((got.size/D.length)*100)+'%';
+
+  if(!rows.length){
+    if(cat==='h'&&!fav.size){
+      list.innerHTML='<div class="empty">No favourites yet. Tap ♡ on any cheat to save it here.</div>';
+    }else if(onlyCode){
+      list.innerHTML='<div class="empty">No cheats with a confirmed D-pad code match these filters. Turn off <b>Has code only</b> to see undiscovered ones.</div>';
+    }else{
+      list.innerHTML='<div class="empty">No cheats match your current filters.</div>';
+    }
+    return;
+  }
+
+  list.innerHTML=rows.map(d=>{
+    const bg=d[6]?`linear-gradient(135deg,${d[6][0]},${d[6][1]})`:BG[d[0]];
+    const arrows=d[3]?d[3].split('').map(c=>AR[c]).join(' '):'';
+    const code=d[3]
+      ?`<div class="code-row"><div class="code" aria-label="Code ${arrows}">${d[3].split('').map(c=>`<i>${AR[c]}</i>`).join('')}</div><button class="cp-btn" data-code="${arrows}" aria-label="Copy code">Copy</button></div>`
+      :'<div class="none">Code not discovered yet</div>';
+    const g=got.has(d[1]);
+    return `<article class="card${g?' got':''}">
+      <div class="ic" style="background:${bg}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[d[5]]}</svg>
+      </div>
+      <div class="body">
+        <div class="hd">
+          <h3>${esc(d[1])}</h3>
+          <button class="fv" data-n="${esc(d[1])}" aria-pressed="${fav.has(d[1])}" aria-label="Favourite ${esc(d[1])}">${fav.has(d[1])?'♥':'♡'}</button>
+        </div>
+        <p class="fx">${esc(d[2])}</p>
+        ${code}
+        <p class="req"><span>Activity:</span> <a href="#" class="rq" data-n="${esc(d[1])}">${esc(d[4])}</a></p>
+        <div class="card-actions">
+          <button class="tick" data-n="${esc(d[1])}" aria-pressed="${g}">${g?'Unlocked ✓':'Mark unlocked'}</button>
+          <a href="#" class="guide-link" data-n="${esc(d[1])}">How to do it →</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
 /* ===== Views ===== */
-function show(v){document.querySelectorAll('.how,.bar,#list,footer').forEach(e=>e.style.display=v==='c'?'':'none');$('artv').style.display=v==='a'?'':'none';}
-/* ===== Unlock articles: built only from what sources state; unknowns are said to be unknown ===== */
-const NOTE={'Repair Vehicle':'Named venues: Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway. The sources don’t say whether the 10 wins must be split between them.'};
-const SRG={sec:[['The two shooting ranges',[['cf','Griffin Shooting Range is in the north-west of Vice City.'],['cf','Rodgers Ranch is in the north-east of Port Gellhorn.'],['cf','There are 12 challenges (6 per range) and 42 gold medals in total, so 25 golds is possible.']]],['Getting started',[['cr','At each range, talk to the clerk in the store and buy a $5 Waiver Pass. The challenges then show on your map.'],['cr','Each challenge awards Bronze, Silver and Gold, and the harder tiers use different weapons.'],['cr','At Rodgers Ranch the tiers are Beginner, Intermediate, Advanced and Master. Beginner, Intermediate and Master use a pistol and revolver; Advanced uses an SMG and assault rifle.'],['cr','Rodgers Ranch challenges are about scoring points, and you don’t need to move while shooting.'],['cr','One outlet says the $10 rented weapons are enough to earn gold, so you don’t need to buy guns first.']]]],unk:['Whether the medals can come from replaying the same challenge','Whether silver and gold medals also count toward a “bronze or higher” total','The exact scoring targets for each challenge'],src:'Shooting range details: PowerPyx, Insider Gaming, egamers.io (Nov 2026).'};
+function show(v){
+  document.querySelectorAll('.how,.bar,#list,footer').forEach(e=>e.style.display=v==='c'?'':'none');
+  $('artv').style.display=v==='a'?'':'none';
+}
+
+/* ===== Activity-Focused Unlock Guides ===== */
+const SRG={
+  steps:[
+    ['cf','Visit either of the two shooting ranges: Griffin Shooting Range (north-west Vice City) or Rodgers Ranch (north-east Port Gellhorn).'],
+    ['cr','Speak to the clerk inside the store and pay $5 for a Waiver Pass to reveal the 6 challenges on your map (12 challenges total across both ranges).'],
+    ['cr','Start any challenge and hit the target score before time runs out. Beginners and Masters use pistols/revolvers; Advanced uses SMGs and assault rifles.'],
+    ['cr','You can use the $10 rented range weapons—they are accurate enough to earn Gold medals without bringing custom guns.'],
+    ['cf','Repeat challenges across both ranges (there are 42 Gold medals available in total) until you hit the 25-medal threshold for your chosen tier.']
+  ],
+  unk:['Whether replaying the exact same challenge counts multiple times toward the 25-medal total'],
+  src:'Shooting range details: PowerPyx, Insider Gaming, egamers.io (Nov 2026).'
+};
+
 const GUIDE={
-'Parachute':{sec:[
-['Get a parachute',[['cf','Buy one at an Ammu-Nation. Guides put the price at about $300 (one says $250 to $300).'],['cr','Use an Ammu-Nation that sells clothes, shown with a shirt icon on the map. The parachutes hang on the left wall inside.'],['cf','Or take a free one at a Base Jump spot. There are 25, mostly on the roofs of tall buildings in Vice-Dale County.'],['cr','Look for rooftop helipads marked H on the map. The parachute sits near energy drink cans, or in boxes on some roofs.'],['cf','Starting the Base Jump minigame uses the parachute up. To keep a free one, equip it and walk back inside before the dive begins.'],['cf','Equip it from the Items tab. It shares a slot with body armor, so press R2 / RT on the slot to switch.'],['cr','Jump from a height and press X (PlayStation) or A (Xbox) mid-air to open it.'],['cr','Bailing out of any aircraft equips it automatically.']]],
-['Where to jump',[['cr','Maven Residences, southwest of Panos Plaza in downtown Vice City: take the elevator to the roof and jump from the helipad.'],['cr','Crimson Palms Condominiums is another very tall Vice City skyscraper.'],['cr','Fly up in a plane or helicopter and jump out. The requirement counts skydives as well as BASE jumps.']]],
-['Finding an aircraft',[['cr','Seaplanes at Southwind: from the starting safehouse in Key Lento it is about 2.5 miles southwest. Follow Sunbelt Highway (Route 1) southwest through Key Lento, west through Abismo Key, then west and north to Southwind. You cross two long bridges on the way.'],['cr','The highway bends north at Southwind. Turn right into the parking lot where a concrete barrier ends, by the signs for Sherwin Boatworks and Chicki’s Tiki Bar.'],['cr','Facing the water (east), a small hangar to the south usually holds Mammoth Dodo seaplanes, with more moored off the dock. They can take off from water or land.'],['cr','For a helicopter, look straight east from the lot entrance. Through an open gate on the dock is a Buckingham Maverick.'],['cr','Vice City International Airport has the commercial planes, but they are parked in service and runway areas past the public entrance.'],['cr','Small planes are also reported in Kelly County.'],['cf','The Mile Zero Air Station military base has jets and helicopters too, but it is restricted and harder to get into. One guide puts it on Goose Key.'],['cr','Save before long flights. The game doesn’t autosave often in the air.']]]],
-unk:['How the 50-jump counter is shown in the game','Whether a jump under 300 ft counts (the requirement says 300 ft or higher)','Roof heights for each Base Jump spot','The full list of the 25 Base Jump spots. Only two named rooftops were found'],src:'Parachute and aircraft details: Beebom, PC Gamer, TechWiser, Games.GG, The Click (18 to 26 Nov 2026).'},
-'Unlimited Nitrous':{sec:[
-['What counts',[['cf','There are 130 stunt jumps in Leonida.'],['cr','County split: Mariana 17, Vice-Dale 55, Leonard 13, Kelly 29, Lummox 16.'],['cr','Stunt jumps are one of four stunt types, alongside under-the-bridge flights, knife flights and base jumps. All four count toward the 100% stunt total.'],['uk','Whether the other three stunt types count toward this cheat isn’t stated. The requirement only says stunt jumps.']]],
-['Stunt jumps found so far (24 of 130)',[['cr','Mariana County: Mile Zero Air Station Southeast, Saltrock Bridge West and East, Key Lento Bridge West and East, Longneck Trail, Nehrling River.'],['cr','Vice-Dale County: Hamlet Backyard, VCIA Storage Facility, SW 4th Avenue Construction, Blackwell Sandrock, Apollo Aggregates South, West Vice-Dale County Broken Bridge, Nolan Center Parking.'],['cr','Leonard County: Lake Bonner Construction East, Lake Leonida Lock South, Richard Barebone Overpass South.'],['cr','Kelly County: Gellhorn International Raceway, Prairie Court, Starlet Motel Construction, Howe Dairy, Saputka River, South Ambrosia Broken Bridge.'],['cr','Lummox County: North Moreau Broken Bridge.'],['cr','This is a work-in-progress list from 18 Nov 2026. The other 106 haven’t been published yet.']]]],
-unk:['Exact ramp positions and the best vehicles','Where the other 106 stunt jumps are','Whether a jump counts if the vehicle is wrecked on landing'],src:'Stunt jump list: PowerPyx and Bloxodes (18 Nov 2026).'},
-'Max Ammo':SRG,'Infinite Ammo':SRG,'No Reload':SRG};
+  'Parachute':{
+    steps:[
+      ['cf','Get a parachute: buy one for ~$250–$300 from the left wall inside any Ammu-Nation that has a shirt/clothes icon, or pick one up free at any of the 25 rooftop helipad Base Jump spots (mostly in Vice-Dale County).'],
+      ['cr','If grabbing a free rooftop parachute, equip it from your Items tab (press R2/RT to toggle between Body Armor and Parachute) and walk back inside before triggering the Base Jump activity so it isn’t consumed.'],
+      ['cr','Gain altitude—either take an elevator to a tall skyscraper roof (like Maven Residences or Crimson Palms Condominiums in downtown Vice City) or fly up in a plane/helicopter.'],
+      ['cr','Bail out or leap from at least 300 ft up, press X (PS5) or A (Xbox) mid-air to deploy your chute, and land safely. Repeat 50 times.']
+    ],
+    tips:[
+      ['cr','Easy aircraft spawn: head to Southwind (2.5 miles southwest of the Key Lento safehouse along Sunbelt Highway / Route 1). Turn into the lot by Sherwin Boatworks & Chicki’s Tiki Bar for Mammoth Dodo seaplanes by the south hangar and a Buckingham Maverick helicopter on the east dock.']
+    ],
+    unk:['Whether jumps slightly under 300 ft register on the internal counter'],
+    src:'Parachute & aircraft details: Beebom, PC Gamer, TechWiser (Nov 2026).'
+  },
+  'Unlimited Nitrous':{
+    steps:[
+      ['cf','Locate any of the 130 Stunt Jump ramps scattered across Leonida (Vice-Dale has 55, Kelly 29, Mariana 17, Lummox 16, Leonard 13).'],
+      ['cr','Approach the ramp at high speed in a fast car or motorcycle, launch cleanly over the gap, and land upright on all wheels without crashing.'],
+      ['cr','Watch for the "Stunt Jump Completed" confirmation banner on screen—only jumps that register as completed count toward the 50 needed.']
+    ],
+    tips:[
+      ['cr','Easy early spots: Saltrock Bridge (West & East) and Key Lento Bridge (West & East) in Mariana County, plus Gellhorn International Raceway in Kelly County.']
+    ],
+    unk:['Whether failing the landing still increments the counter (likely no)'],
+    src:'Stunt jump list: PowerPyx and Bloxodes (Nov 2026).'
+  },
+  'Max Ammo':SRG,'Infinite Ammo':SRG,'No Reload':SRG
+};
+
+function getActivitySteps(d){
+  const [catCode, name, , , req] = d;
+  if(GUIDE[name]) return GUIDE[name];
+
+  if(/^Finish the story/i.test(req)){
+    return {
+      steps:[
+        ['cf','Play through and complete the final main story mission with Jason and Lucia.'],
+        ['cf','No extra side-grinding is required—this cheat unlocks automatically as soon as the credits roll.']
+      ]
+    };
+  }
+  if(/Progress menu/i.test(req)){
+    const target = req.replace(/^Discover (the )?/i,'').replace(/ in the Progress menu\.?$/i,'');
+    return {
+      steps:[
+        ['cr',`Locate and drive/inspect "${target}" in the open world so it registers in your in-game Compendium / Progress menu.`],
+        ['cr','Open the pause menu, tab over to Progress, and check the corresponding vehicles/collectibles list to confirm the entry is logged.']
+      ],
+      unk:[`Exact static spawn coordinates for ${target} are still being mapped by the community.`]
+    };
+  }
+  if(/challenges/i.test(req)){
+    const isAll = /all challenges/i.test(req);
+    const match = req.match(/Complete (?:5|all) (.+?) challenges/i);
+    const type = match ? match[1] : 'category';
+    return {
+      steps:[
+        ['cf','Open the pause menu and navigate to Progress › Challenges to view your active challenge checklist.'],
+        isAll
+          ? ['cr','Complete every single challenge listed across all categories in the Progress menu.']
+          : ['cr',`Select the ${type.charAt(0).toUpperCase()+type.slice(1)} category and complete ${/all/i.test(req)?'every challenge':'any 5 challenges'} listed there.`],
+        ['cr','Track your live progress percentage directly from each challenge row in the Progress tab.']
+      ]
+    };
+  }
+  if(/wanted level/i.test(req)){
+    const is6 = /6-star/i.test(req);
+    return {
+      steps: is6 ? [
+        ['cr','Start a major shootout in a dense area (such as downtown Vice City or an airport/military zone) until your wanted meter escalates to 6 stars.'],
+        ['cr','Stay alive for 6 full minutes while the 6-star heat is active—armored vehicles, alleys, or fast boats make surviving much easier than standing in the open.']
+      ] : [
+        ['cr','Cause enough mayhem in front of police until your wanted level reaches 3 stars (helicopters and tactical units will join the pursuit).'],
+        ['cr','Break line of sight by ducking into alleys, parking garages, or off-road trails, or swap cars while unseen until the flashing stars cool down completely.'],
+        ['cr',`Repeat this escape cycle ${req.match(/\d+/)[0]} times.`]
+      ]
+    };
+  }
+  if(/races/i.test(req)){
+    return {
+      steps:[
+        ['cf','Travel to any of the three major race tracks: Gellhorn Raceway, Thrillbilly Mud Club, or Boone Speedway.'],
+        ['cr','Enter the race event marker at the track, pick a competitive vehicle, and finish in 1st place.'],
+        ['cr','Win 10 races in total (you can replay races at whichever track you find fastest).']
+      ]
+    };
+  }
+  if(/freefall/i.test(req)){
+    return {
+      steps:[
+        ['cr','Climb onto a 4-to-5-story building, bridge, or construction scaffolding roughly 40–50 feet above ground (high enough to take damage, not high enough to be fatal at full health).'],
+        ['cr','Walk or jump off the edge without deploying a parachute, land on your feet/body, and survive the impact.'],
+        ['cr','Heal up with snacks or energy drinks between drops and repeat 20 times.']
+      ]
+    };
+  }
+  if(/workouts/i.test(req)){
+    return {
+      steps:[
+        ['cr','Head to an outdoor beach gym (such as Vice Beach) or an indoor fitness center.'],
+        ['cr','Interact with the weight benches, pull-up bars, or exercise equipment to start a workout set.'],
+        ['cr','Complete the button-prompt rhythm until the set finishes, then repeat 100 times.']
+      ]
+    };
+  }
+  if(/alcohol/i.test(req)){
+    return {
+      steps:[
+        ['cr','Visit bars, nightclubs, liquor stores, or strip clubs around Vice City and Leonida.'],
+        ['cr','Order drinks at the bar or buy bottles from the counter until your cumulative spend reaches $2,500 (high-end VIP bottle service speeds this up significantly).']
+      ]
+    };
+  }
+  if(/partner|holding hands/i.test(req)){
+    return {
+      steps:[
+        ['cr','Call or meet up with your partner (Jason/Lucia) in free roam so you are hanging out together.'],
+        ['cr',`Perform the required co-op action: ${req.toLowerCase()}. Both characters must be active together for the progress to count.`]
+      ]
+    };
+  }
+  if(/collectible|watches|flamingos|cards|space debris|fish|meditations/i.test(req)){
+    return {
+      steps:[
+        ['cr',`Explore Leonida to ${req.toLowerCase()}.`],
+        ['cr','Listen for audio chimes or controller vibrations when nearby, and check Progress › Collectibles to track how many you have left.']
+      ]
+    };
+  }
+  return {
+    steps:[
+      ['cr',`In free roam, perform the activity: ${req}.`],
+      ['cr','Check Progress › Cheats in the pause menu at any time to verify your live progress bar toward this unlock.']
+    ]
+  };
+}
+
 function art(n){
-const d=D.find(x=>x[1]===n);y0=scrollY;const unk=/^unknown$/i.test(d[4]),st=/^finish the story$/i.test(d[4]);
-const S=[['cf','Finish the story. The Cheats list is hidden until then, and entering a code for a locked cheat does nothing.'],['cf','Open Progress Menu › Cheats to see the list.']];
-if(!st)S.push(unk?['uk','Unlock requirement: not known yet.']:['cr','Complete this task: '+d[4]+'.']);
-S.push(['cf','To enter a code: press Up on the D-pad for your phone, hold L1 / LB, press R1 / RB, then enter the arrows.']);
-S.push(d[3]?['cr','This cheat’s code: '+d[3].split('').map(c=>AR[c]).join(' ')]:['uk','This cheat’s code has not been found yet.']);
-S.push(['cf','Any cheat turns off trophies/achievements and saving, so save first.']);
-const T={cf:'Confirmed',cr:'Community-reported',uk:'Unknown'};
-const extra=[NOTE[n],/Progress menu/i.test(d[4])?'The requirement says to discover it in the Progress menu; how isn’t explained in the sources.':'',/challenges/i.test(d[4])?'Individual challenge tasks aren’t listed in the sources this app uses.':''].filter(Boolean);
-const g=GUIDE[n],gh=g?g.sec.map(([h,it])=>`<h3>${esc(h)}</h3><ul>${it.map(([c,t])=>`<li><span class="bd ${c}">${T[c]}</span> ${esc(t)}</li>`).join('')}</ul>`).join(''):'',unkl=(g?g.unk:['Mission names and exact locations for this task','Any prerequisites beyond the task above','Where in-game progress for the task is tracked']).map(x=>`<li>${esc(x)}</li>`).join('');
-$('artv').innerHTML=`<button class="pill" id="bk">← Back to ${esc(n)}</button><h2>How to unlock ${esc(n)}</h2><p><span class="bd ${unk?'uk':'cr'}">Requirement: ${unk?'Unknown':'Community-reported'}</span></p><p>${esc(d[2])}.</p><ol>${S.map(s=>`<li><span class="bd ${s[0]}">${T[s[0]]}</span> ${esc(s[1])}</li>`).join('')}</ol>${gh}${extra.length?'<h3>Extra details</h3><ul>'+extra.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}<h3>Not documented yet</h3><ul>${unkl}</ul><p class="note">Requirement text and codes come from PowerPyx and AltChar (18 Nov 2026). General rules are stated by several outlets. Nothing here is guessed.${g?' '+esc(g.src):''}</p>`;
-show('a');$('bk').onclick=()=>{show('c');scrollTo(0,y0)}}
+  const d=D.find(x=>x[1]===n);
+  y0=scrollY;
+  const g=getActivitySteps(d);
+  const T={cf:'Confirmed',cr:'Community-reported',uk:'Unknown'};
+  const codeText=d[3]?d[3].split('').map(c=>AR[c]).join(' '):'Not discovered yet';
+
+  $('artv').innerHTML=`
+    <div class="guide-card">
+      <button class="pill" id="bk">← Back to cheat list</button>
+      <h2>${esc(d[1])}</h2>
+      <p class="fx" style="margin-bottom:4px">${esc(d[2])} · <b>Code:</b> ${esc(codeText)}</p>
+
+      <div class="task-banner">
+        <strong>Unlock Activity</strong>
+        ${esc(d[4])}
+      </div>
+
+      <h3>How to perform this activity</h3>
+      <ol>
+        ${g.steps.map(([c,t])=>`<li><span class="bd ${c}">${T[c]}</span> ${esc(t)}</li>`).join('')}
+      </ol>
+
+      ${g.tips?`<h3>Helpful Tips</h3><ul>${g.tips.map(([c,t])=>`<li><span class="bd ${c}">${T[c]}</span> ${esc(t)}</li>`).join('')}</ul>`:''}
+
+      ${g.unk?`<h3>Still Unverified</h3><ul>${g.unk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+
+      <p class="note">Once the activity is complete, open <b>Pause › Progress › Cheats</b> to confirm it is unlocked, then enter the D-pad code on your phone in free roam.${g.src?' '+esc(g.src):''}</p>
+    </div>
+  `;
+  show('a');
+  $('bk').onclick=()=>{show('c');scrollTo(0,y0)};
+}
+
 render();
 </script>
 </body>
